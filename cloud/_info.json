@@ -1,14 +1,14 @@
 {
-  "date": "2026-11-30",
-  "photo_source": "pool:unsplash-paris-1612821058477",
+  "date": "2026-12-01",
+  "photo_source": "pool:unsplash-paris-1674388048413",
   "quote": {
-    "text": "自古逢秋悲寂寥，我言秋日胜春朝",
-    "author": "刘禹锡",
-    "work": "秋词",
-    "season": "autumn",
-    "theme": "奋进"
+    "text": "长风破浪会有时，直挂云帆济沧海",
+    "author": "李白",
+    "work": "行路难",
+    "season": "any",
+    "theme": "志向"
   },
-  "date_line": "2026.11.30 星期一",
-  "lunar_line": "农历十月廿二",
+  "date_line": "2026.12.01 星期二",
+  "lunar_line": "农历十月廿三",
   "jieqi_line": "小雪 · 二候 天气上升地气下降"
 }
