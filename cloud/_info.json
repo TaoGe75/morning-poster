@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-01",
-  "photo_source": "pool:unsplash-paris-1674388048413",
+  "date": "2026-12-02",
+  "photo_source": "pool:unsplash-sydney-1546499275",
   "quote": {
-    "text": "长风破浪会有时，直挂云帆济沧海",
-    "author": "李白",
-    "work": "行路难",
-    "season": "any",
-    "theme": "志向"
+    "text": "天时人事日相催，冬至阳生春又来",
+    "author": "杜甫",
+    "work": "小至",
+    "season": "winter",
+    "theme": "自新"
   },
-  "date_line": "2026.12.01 星期二",
-  "lunar_line": "农历十月廿三",
-  "jieqi_line": "小雪 · 二候 天气上升地气下降"
+  "date_line": "2026.12.02 星期三",
+  "lunar_line": "农历十月廿四",
+  "jieqi_line": "小雪 · 三候 闭塞而成冬"
 }
