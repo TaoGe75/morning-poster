@@ -2,8 +2,9 @@ name: daily-morning-poster
 
 on:
   schedule:
-    - cron: "0 23 * * *"   # UTC 23:00 = 北京时间 07:00（GitHub 定时常有延迟，提前到 7 点保准点）
-    - cron: "30 23 * * *"  # UTC 23:30 = 北京时间 07:30，兜底重试；当天已推过会自动跳过
+    - cron: "17 23 * * *"  # UTC 23:17 = 北京 07:17（避开整点/半点排队峰值）
+    - cron: "47 23 * * *"  # UTC 23:47 = 北京 07:47，兜底；当天已推过会自动跳过
+    - cron: "17 1 * * *"   # UTC 01:17 = 北京 09:17，晚到自检补发；当天已推过会自动跳过
   workflow_dispatch:
     inputs:
       push_wechat:
