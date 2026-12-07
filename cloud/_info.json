@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-06",
-  "photo_source": "pool:unsplash-sydney-1709096975651",
+  "date": "2026-12-07",
+  "photo_source": "pool:unsplash-tokyo-1531219435494",
   "quote": {
-    "text": "会当凌绝顶，一览众山小",
-    "author": "杜甫",
-    "work": "望岳",
+    "text": "千锤万凿出深山，烈火焚烧若等闲",
+    "author": "于谦",
+    "work": "石灰吟",
     "season": "any",
-    "theme": "志向"
+    "theme": "坚韧"
   },
-  "date_line": "2026.12.06 星期日",
-  "lunar_line": "农历十月廿八",
-  "jieqi_line": "小雪 · 三候 闭塞而成冬"
+  "date_line": "2026.12.07 星期一",
+  "lunar_line": "农历十月廿九",
+  "jieqi_line": "大雪 · 初候 鹖鴠不鸣"
 }
