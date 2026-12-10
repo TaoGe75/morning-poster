@@ -3,12 +3,12 @@ name: daily-morning-poster
 on:
   schedule:
     - cron: "17 23 * * *"  # UTC 23:17 = 北京 07:17（避开整点/半点排队峰值）
-    - cron: "47 23 * * *"  # UTC 23:47 = 北京 07:47，兜底；当天已推过会自动跳过
-    - cron: "17 1 * * *"   # UTC 01:17 = 北京 09:17，晚到自检补发；当天已推过会自动跳过
+    - cron: "47 23 * * *"  # UTC 23:47 = 北京 07:47，兜底；当天已发过会自动跳过
+    - cron: "17 1 * * *"   # UTC 01:17 = 北京 09:17，晚到自检补发；当天已发过会自动跳过
   workflow_dispatch:
     inputs:
-      push_wechat:
-        description: "是否推送微信（false=仅生成测试）"
+      send_mail:
+        description: "是否发送邮件（false=仅生成测试）"
         default: "true"
 
 permissions:
@@ -64,6 +64,14 @@ jobs:
           PEXELS_KEY: ${{ secrets.PEXELS_KEY }}
         run: python cloud/poster.py
 
+      - name: Send poster by email
+        if: ${{ (github.event_name != 'schedule' || steps.guard.outputs.skip != 'true') && inputs.send_mail != 'false' }}
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python cloud/send_poster_mail.py
+
       - name: Commit poster
         if: github.event_name != 'schedule' || steps.guard.outputs.skip != 'true'
         run: |
@@ -72,9 +80,3 @@ jobs:
           git add posters/ cloud/_info.json
           git commit -m "poster $(date -u -d '+8 hours' +%F)" || echo "nothing to commit"
           git push
-
-      - name: Push to WeChat (Server酱)
-        if: ${{ (github.event_name != 'schedule' || steps.guard.outputs.skip != 'true') && inputs.push_wechat != 'false' }}
-        env:
-          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
-        run: python cloud/push_wechat.py
